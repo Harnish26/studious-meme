@@ -1,0 +1,329 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.Icon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.SwingUtilities;
+
+public class FoodCornerGUI extends JFrame {
+   private final String[] foodNames = new String[]{"Burger", "Pizza", "Sandwich", "French Fries", "Pasta", "Momos", "Noodles", "Coffee", "Ice Cream", "Chocolate"};
+   private final int[] foodPrices = new int[]{120, 250, 100, 80, 180, 100, 140, 60, 90, 50};
+   private final String[] foodIcons = new String[]{"\ud83c\udf54", "\ud83c\udf55", "\ud83e\udd6a", "\ud83c\udf5f", "\ud83c\udf5d", "\ud83e\udd5f", "\ud83c\udf5c", "☕", "\ud83c\udf68", "\ud83c\udf6b"};
+   private LinkedHashMap<String, Integer> cart = new LinkedHashMap();
+   private Color orange = new Color(255, 140, 40);
+   private Color backgroundColor = new Color(255, 248, 238);
+
+   public FoodCornerGUI() {
+      this.setTitle("Food Corner - Restaurant System");
+      this.setSize(1000, 650);
+      this.setDefaultCloseOperation(3);
+      this.setLocationRelativeTo((Component)null);
+      this.showHome();
+   }
+
+   private void showHome() {
+      this.getContentPane().removeAll();
+      this.setLayout(new BorderLayout());
+      this.getContentPane().setBackground(this.backgroundColor);
+      JPanel var1 = new JPanel();
+      var1.setBackground(this.orange);
+      var1.setPreferredSize(new Dimension(100, 180));
+      var1.setLayout(new GridLayout(2, 1));
+      JLabel var2 = new JLabel("WELCOME TO FOOD CORNER", 0);
+      var2.setFont(new Font("Arial", 1, 32));
+      var2.setForeground(Color.WHITE);
+      JLabel var3 = new JLabel("Fresh Food | Great Taste | Happy Moments", 0);
+      var3.setFont(new Font("Arial", 0, 17));
+      var3.setForeground(Color.WHITE);
+      var1.add(var2);
+      var1.add(var3);
+      JPanel var4 = new JPanel(new GridLayout(3, 1, 15, 15));
+      var4.setBackground(this.backgroundColor);
+      var4.setBorder(BorderFactory.createEmptyBorder(70, 300, 70, 300));
+      JButton var5 = this.createButton("EXPLORE MENU");
+      JButton var6 = this.createButton("MY CART");
+      JButton var7 = this.createButton("EXIT APPLICATION");
+      var5.addActionListener((var1x) -> this.showMenu());
+      var6.addActionListener((var1x) -> this.showCart());
+      var7.addActionListener((var0) -> System.exit(0));
+      var4.add(var5);
+      var4.add(var6);
+      var4.add(var7);
+      this.add(var1, "North");
+      this.add(var4, "Center");
+      this.revalidate();
+      this.repaint();
+   }
+
+   private JButton createButton(String var1) {
+      JButton var2 = new JButton(var1);
+      var2.setFont(new Font("Arial", 1, 17));
+      var2.setBackground(this.orange);
+      var2.setForeground(Color.WHITE);
+      var2.setFocusPainted(false);
+      return var2;
+   }
+
+   private void showMenu() {
+      this.getContentPane().removeAll();
+      this.setLayout(new BorderLayout());
+      JLabel var1 = new JLabel("OUR FOOD MENU", 0);
+      var1.setFont(new Font("Arial", 1, 28));
+      var1.setOpaque(true);
+      var1.setBackground(this.orange);
+      var1.setForeground(Color.WHITE);
+      var1.setPreferredSize(new Dimension(100, 65));
+      JPanel var2 = new JPanel(new GridLayout(0, 2, 15, 15));
+      var2.setBackground(this.backgroundColor);
+      var2.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+
+      for(int var3 = 0; var3 < this.foodNames.length; ++var3) {
+         JPanel var5 = new JPanel(new BorderLayout(10, 10));
+         var5.setBackground(Color.WHITE);
+         var5.setBorder(BorderFactory.createLineBorder(new Color(230, 210, 190), 1));
+         JLabel var6 = new JLabel(this.foodIcons[var3] + "  " + this.foodNames[var3], 0);
+         var6.setFont(new Font("Arial", 1, 19));
+         JLabel var7 = new JLabel("Price: Rs. " + this.foodPrices[var3], 0);
+         var7.setFont(new Font("Arial", 0, 16));
+         JButton var8 = this.createButton("ADD TO CART");
+         var8.addActionListener((var2x) -> {
+            String var3x = JOptionPane.showInputDialog(this, "Enter quantity for " + this.foodNames[var3] + ":", "Add Food", 3);
+            if (var3x != null) {
+               try {
+                  int var4 = Integer.parseInt(var3x);
+                  if (var4 <= 0) {
+                     JOptionPane.showMessageDialog(this, "Quantity must be greater than zero.");
+                     return;
+                  }
+
+                  this.cart.put(this.foodNames[var3], (Integer)this.cart.getOrDefault(this.foodNames[var3], 0) + var4);
+                  String var10001 = this.foodNames[var3];
+                  JOptionPane.showMessageDialog(this, var10001 + " added to cart!");
+               } catch (NumberFormatException var5) {
+                  JOptionPane.showMessageDialog(this, "Please enter a valid whole number.");
+               }
+
+            }
+         });
+         var5.add(var6, "North");
+         var5.add(var7, "Center");
+         var5.add(var8, "South");
+         var2.add(var5);
+      }
+
+      JScrollPane var9 = new JScrollPane(var2);
+      JButton var4 = this.createButton("MY CART");
+      var4.addActionListener((var1x) -> this.showCart());
+      JButton var10 = this.createButton("BACK HOME");
+      var10.addActionListener((var1x) -> this.showHome());
+      JPanel var11 = new JPanel();
+      var11.add(var4);
+      var11.add(var10);
+      this.add(var1, "North");
+      this.add(var9, "Center");
+      this.add(var11, "South");
+      this.revalidate();
+      this.repaint();
+   }
+
+   private int getPrice(String var1) {
+      for(int var2 = 0; var2 < this.foodNames.length; ++var2) {
+         if (this.foodNames[var2].equals(var1)) {
+            return this.foodPrices[var2];
+         }
+      }
+
+      return 0;
+   }
+
+   private double calculateSubtotal() {
+      double var1 = (double)0.0F;
+
+      for(Map.Entry var4 : this.cart.entrySet()) {
+         var1 += (double)(this.getPrice((String)var4.getKey()) * (Integer)var4.getValue());
+      }
+
+      return var1;
+   }
+
+   private void showCart() {
+      this.getContentPane().removeAll();
+      this.setLayout(new BorderLayout());
+      JLabel var1 = new JLabel("MY SHOPPING CART", 0);
+      var1.setFont(new Font("Arial", 1, 28));
+      var1.setOpaque(true);
+      var1.setBackground(this.orange);
+      var1.setForeground(Color.WHITE);
+      var1.setPreferredSize(new Dimension(100, 65));
+      JPanel var2 = new JPanel();
+      var2.setLayout(new BoxLayout(var2, 1));
+      var2.setBackground(this.backgroundColor);
+      var2.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+      if (this.cart.isEmpty()) {
+         JLabel var3 = new JLabel("Your cart is empty!", 0);
+         var3.setFont(new Font("Arial", 1, 22));
+         var2.add(var3);
+      } else {
+         for(String var6 : (String[])this.cart.keySet().toArray(new String[0])) {
+            JPanel var7 = new JPanel(new FlowLayout(0, 15, 12));
+            var7.setBackground(Color.WHITE);
+            int var8 = (Integer)this.cart.get(var6);
+            int var9 = this.getPrice(var6);
+            JLabel var10 = new JLabel(var6 + " | Rs. " + var9);
+            var10.setFont(new Font("Arial", 1, 16));
+            JLabel var11 = new JLabel("Quantity: " + var8);
+            JButton var12 = new JButton("-");
+            JButton var13 = new JButton("+");
+            JButton var14 = new JButton("REMOVE");
+            var12.addActionListener((var2x) -> {
+               int var3 = (Integer)this.cart.get(var6);
+               if (var3 > 1) {
+                  this.cart.put(var6, var3 - 1);
+               } else {
+                  this.cart.remove(var6);
+               }
+
+               this.showCart();
+            });
+            var13.addActionListener((var2x) -> {
+               this.cart.put(var6, (Integer)this.cart.get(var6) + 1);
+               this.showCart();
+            });
+            var14.addActionListener((var2x) -> {
+               this.cart.remove(var6);
+               this.showCart();
+            });
+            var7.add(var10);
+            var7.add(var11);
+            var7.add(var12);
+            var7.add(var13);
+            var7.add(var14);
+            var7.setMaximumSize(new Dimension(Integer.MAX_VALUE, 65));
+            var2.add(var7);
+            var2.add(Box.createVerticalStrut(8));
+         }
+      }
+
+      double var19 = this.calculateSubtotal();
+      double var20 = var19 * 0.05;
+      double var21 = var19 + var20;
+      JPanel var22 = new JPanel(new GridLayout(3, 2, 15, 8));
+      var22.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+      var22.setBackground(Color.WHITE);
+      var22.add(new JLabel("Subtotal:"));
+      var22.add(new JLabel(String.format("Rs. %.2f", var19)));
+      var22.add(new JLabel("GST (5%):"));
+      var22.add(new JLabel(String.format("Rs. %.2f", var20)));
+      JLabel var23 = new JLabel("GRAND TOTAL:");
+      var23.setFont(new Font("Arial", 1, 17));
+      JLabel var24 = new JLabel(String.format("Rs. %.2f", var21));
+      var24.setFont(new Font("Arial", 1, 17));
+      var22.add(var23);
+      var22.add(var24);
+      JButton var25 = this.createButton("CLEAR CART");
+      var25.addActionListener((var1x) -> {
+         int var2 = JOptionPane.showConfirmDialog(this, "Are you sure you want to clear the cart?", "Clear Cart", 0);
+         if (var2 == 0) {
+            this.cart.clear();
+            this.showCart();
+         }
+
+      });
+      JButton var26 = this.createButton("BACK TO MENU");
+      var26.addActionListener((var1x) -> this.showMenu());
+      JButton var27 = this.createButton("HOME");
+      var27.addActionListener((var1x) -> this.showHome());
+      JButton var15 = this.createButton("CHECKOUT");
+      var15.addActionListener((var1x) -> this.checkout());
+      JPanel var16 = new JPanel();
+      var16.add(var25);
+      var16.add(var26);
+      var16.add(var27);
+      var16.add(var15);
+      JPanel var17 = new JPanel(new BorderLayout());
+      var17.add(var22, "Center");
+      var17.add(var16, "South");
+      this.add(var1, "North");
+      this.add(new JScrollPane(var2), "Center");
+      this.add(var17, "South");
+      this.revalidate();
+      this.repaint();
+   }
+
+   private void checkout() {
+      if (this.cart.isEmpty()) {
+         JOptionPane.showMessageDialog(this, "Your cart is empty! Please add food first.");
+      } else {
+         String[] var1 = new String[]{"Cash Payment", "UPI Payment"};
+         int var2 = JOptionPane.showOptionDialog(this, "Select your payment method:", "Checkout", -1, 3, (Icon)null, var1, var1[0]);
+         if (var2 != -1) {
+            if (var2 == 1) {
+               String var3 = JOptionPane.showInputDialog(this, "Enter your UPI ID:");
+               if (var3 == null) {
+                  return;
+               }
+
+               if (!var3.matches("[A-Za-z0-9._-]+@[A-Za-z0-9.-]+")) {
+                  JOptionPane.showMessageDialog(this, "Please enter a valid-looking UPI ID.");
+                  return;
+               }
+            }
+
+            double var16 = this.calculateSubtotal();
+            double var5 = var16 * 0.05;
+            double var7 = var16 + var5;
+            long var10000 = System.currentTimeMillis();
+            String var9 = "FC" + var10000;
+            String var10 = var2 == 0 ? "Cash Payment" : "UPI Payment (Demo)";
+            StringBuilder var11 = new StringBuilder();
+            var11.append("========== FOOD CORNER ==========\n");
+            var11.append("           ORDER RECEIPT\n");
+            var11.append("=================================\n\n");
+            var11.append("Order ID: ").append(var9).append("\n\n");
+
+            for(Map.Entry var13 : this.cart.entrySet()) {
+               int var14 = this.getPrice((String)var13.getKey());
+               int var15 = (Integer)var13.getValue();
+               var11.append((String)var13.getKey()).append(" x ").append(var15).append(" = Rs. ").append(var14 * var15).append("\n");
+            }
+
+            var11.append("\n---------------------------------\n");
+            var11.append(String.format("Subtotal: Rs. %.2f\n", var16));
+            var11.append(String.format("GST (5%%): Rs. %.2f\n", var5));
+            var11.append(String.format("Grand Total: Rs. %.2f\n", var7));
+            var11.append("\nPayment: ").append(var10);
+            var11.append("\n\nThank you for ordering!");
+            var11.append("\n=================================");
+            JTextArea var17 = new JTextArea(var11.toString());
+            var17.setEditable(false);
+            var17.setFont(new Font("Monospaced", 0, 14));
+            JOptionPane.showMessageDialog(this, new JScrollPane(var17), "Order Confirmed!", 1);
+            this.cart.clear();
+            this.showHome();
+         }
+      }
+   }
+
+   public static void main(String[] var0) {
+      SwingUtilities.invokeLater(() -> {
+         FoodCornerGUI var0 = new FoodCornerGUI();
+         var0.setVisible(true);
+      });
+   }
+}
