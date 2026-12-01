@@ -1,0 +1,34 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+public class FoodItem {
+   private int id;
+   private String name;
+   private String category;
+   private double price;
+
+   public FoodItem(int var1, String var2, String var3, double var4) {
+      this.id = var1;
+      this.name = var2;
+      this.category = var3;
+      this.price = var4;
+   }
+
+   public int getId() {
+      return this.id;
+   }
+
+   public String getName() {
+      return this.name;
+   }
+
+   public String getCategory() {
+      return this.category;
+   }
+
+   public double getPrice() {
+      return this.price;
+   }
+
+   public void displayFood() {
+      System.out.printf("%-5d %-20s %-15s Rs. %.2f%n", this.id, this.name, this.category, this.price);
+   }
+}
