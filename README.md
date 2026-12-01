@@ -1,5 +1,5 @@
 # studious-meme
 
-this is resturant food ordering system project java 
+This is resturant food ordering system project java 
 
 thanku 
