@@ -1,0 +1,37 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class Payment {
+   public Payment() {
+   }
+
+   public void processPayment(double var1, Scanner var3) {
+      System.out.println("\n========== PAYMENT ==========");
+      System.out.printf("Amount to Pay: Rs. %.2f%n", var1);
+      System.out.println("\n1. Cash");
+      System.out.println("2. UPI");
+      System.out.print("Choose Payment Method: ");
+      int var4 = var3.nextInt();
+      switch (var4) {
+         case 1:
+            System.out.println("\nCash payment selected.");
+            System.out.println("Please pay Rs. " + var1);
+            System.out.println("Cash payment successful!");
+            break;
+         case 2:
+            System.out.println("\nUPI payment selected.");
+            System.out.print("Enter UPI Transaction ID: ");
+            String var5 = var3.next();
+            if (var5.trim().isEmpty()) {
+               System.out.println("Invalid Transaction ID!");
+            } else {
+               System.out.println("Transaction ID: " + var5);
+               System.out.println("UPI payment recorded successfully!");
+            }
+            break;
+         default:
+            System.out.println("Invalid payment option!");
+      }
+
+   }
+}
