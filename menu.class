@@ -1,0 +1,29 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+public class Menu {
+   private FoodItem[] items = new FoodItem[]{new FoodItem(1, "Burger", "Fast Food", (double)120.0F), new FoodItem(2, "Pizza", "Fast Food", (double)250.0F), new FoodItem(3, "Sandwich", "Snacks", (double)100.0F), new FoodItem(4, "French Fries", "Snacks", (double)80.0F), new FoodItem(5, "Pasta", "Italian", (double)180.0F), new FoodItem(6, "Momos", "Chinese", (double)100.0F), new FoodItem(7, "Noodles", "Chinese", (double)150.0F), new FoodItem(8, "Cold Coffee", "Drinks", (double)90.0F), new FoodItem(9, "Ice Cream", "Dessert", (double)70.0F), new FoodItem(10, "Brownie", "Dessert", (double)110.0F)};
+
+   public Menu() {
+   }
+
+   public void displayMenu() {
+      System.out.println("\n========== FOOD MENU ==========");
+      System.out.printf("%-5s %-20s %-15s %s%n", "ID", "Food Name", "Category", "Price");
+      System.out.println("-----------------------------------------------");
+
+      for(FoodItem var4 : this.items) {
+         var4.displayFood();
+      }
+
+      System.out.println("-----------------------------------------------");
+   }
+
+   public FoodItem getFoodById(int var1) {
+      for(FoodItem var5 : this.items) {
+         if (var5.getId() == var1) {
+            return var5;
+         }
+      }
+
+      return null;
+   }
+}
