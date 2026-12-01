@@ -1,0 +1,31 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Random;
+
+public class Order {
+   private int orderId;
+   private Cart cart;
+
+   public Order(Cart var1) {
+      this.cart = var1;
+      this.orderId = 1000 + (new Random()).nextInt(9000);
+   }
+
+   public void generateBill() {
+      double var1 = this.cart.getTotal();
+      double var3 = var1 * 0.05;
+      double var5 = var1 + var3;
+      System.out.println("\n====================================");
+      System.out.println("          FOOD CORNER BILL");
+      System.out.println("====================================");
+      System.out.println("Order ID: " + this.orderId);
+      this.cart.displayCart();
+      System.out.println("------------------------------------");
+      System.out.printf("Subtotal:       Rs. %.2f%n", var1);
+      System.out.printf("GST (5%%):       Rs. %.2f%n", var3);
+      System.out.println("------------------------------------");
+      System.out.printf("Grand Total:    Rs. %.2f%n", var5);
+      System.out.println("====================================");
+      System.out.println("       THANK YOU! VISIT AGAIN");
+      System.out.println("====================================");
+   }
+}
