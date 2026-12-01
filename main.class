@@ -1,0 +1,64 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class Main {
+   public Main() {
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      Menu var2 = new Menu();
+      Cart var3 = new Cart();
+      Payment var4 = new Payment();
+      System.out.println("================================");
+      System.out.println("       WELCOME TO FOOD CORNER");
+      System.out.println("================================");
+
+      int var5;
+      do {
+         System.out.println("\n========== MAIN MENU ==========");
+         System.out.println("1. View Food Menu");
+         System.out.println("2. Add Food to Cart");
+         System.out.println("3. View Cart");
+         System.out.println("4. Generate Bill & Pay");
+         System.out.println("5. Exit");
+         System.out.print("\nEnter your choice: ");
+         var5 = var1.nextInt();
+         switch (var5) {
+            case 1:
+               var2.displayMenu();
+               break;
+            case 2:
+               var2.displayMenu();
+               System.out.print("\nEnter Food ID: ");
+               int var6 = var1.nextInt();
+               System.out.print("Enter Quantity: ");
+               int var7 = var1.nextInt();
+               FoodItem var8 = var2.getFoodById(var6);
+               var3.addToCart(var8, var7);
+               break;
+            case 3:
+               var3.displayCart();
+               break;
+            case 4:
+               if (var3.getTotal() > (double)0.0F) {
+                  Order var9 = new Order(var3);
+                  var9.generateBill();
+                  double var10 = var3.getTotal() * 1.05;
+                  var4.processPayment(var10, var1);
+               } else {
+                  System.out.println("\nYour cart is empty!");
+               }
+               break;
+            case 5:
+               System.out.println("\nThank you for visiting!");
+               System.out.println("Visit Food Corner Again!");
+               break;
+            default:
+               System.out.println("\nInvalid choice! Please try again.");
+         }
+      } while(var5 != 5);
+
+      var1.close();
+   }
+}
